@@ -1,0 +1,5 @@
+from expense_tracker.utils.refresh_token import hash_refresh_token
+
+refresh_token = "ejbOwoPIpJEpqmkBKAChrZ3lZmt4A1xUIzyA1sb_VP8hzTsAKqypam3LG3hOnKbb5fR3HBzy-zFEqXvXmrdNBA"
+
+print(hash_refresh_token(refresh_token))
