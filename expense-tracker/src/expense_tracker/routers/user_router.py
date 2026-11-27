@@ -1,5 +1,7 @@
 from fastapi import APIRouter ,Depends,status
 from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import Depends
+from expense_tracker.dependencies.rate_limiter import rate_limit
 
 from expense_tracker.database.connection import get_db
 from expense_tracker.schemas.user import UserCreate, UserResponse,UserLogin,LoginResponse,UserListResponse
@@ -14,7 +16,7 @@ from expense_tracker.dependencies.auth import get_user_controller
 router = APIRouter(prefix="/api/v1/users",tags=["Users"])
 # prefix → common URL prefix for all routes inside this router.
 # tags → groups these endpoints in Swagger UI.
-@router.post("/register",response_model=UserResponse,status_code=status.HTTP_201_CREATED)
+@router.post("/register", dependencies=[Depends(rate_limit(3, 60))],response_model=UserResponse,status_code=status.HTTP_201_CREATED)
 
 async def register_user(
     user_data:UserCreate,
@@ -23,7 +25,7 @@ async def register_user(
     controller = UserController(db)
     return await controller.register_user(user_data)
 
-@router.post("login",response_model=LoginResponse,status_code=status.HTTP_200_OK)
+@router.post("login", dependencies=[Depends(rate_limit(5, 60))],response_model=LoginResponse,status_code=status.HTTP_200_OK)
 async def login_user(
         user_data:UserLogin,
         db:AsyncSession =Depends(get_db)
@@ -100,3 +102,4 @@ async def get_user_by_id(
     return await controller.get_user_by_id(
         user_id=user_id
     )
+

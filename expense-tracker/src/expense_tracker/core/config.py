@@ -2,7 +2,6 @@ from pydantic_settings import BaseSettings ,SettingsConfigDict
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[3]
-
 class Settings(BaseSettings):
     APP_NAME:str
     APP_ENV:str ="development"
@@ -12,6 +11,7 @@ class Settings(BaseSettings):
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
 
+    REDIS_URL: str = "redis://localhost:6379/0"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
